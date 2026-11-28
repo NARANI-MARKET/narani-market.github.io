@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NARANI MARKET — Սուրենավան</title>
+<meta name="description" content="NARANI MARKET — խանութ Սուրենավանում. Հասցե՝ Արարատի մարզ, գ. Սուրենավան, Դպրոցականների փողոց 2/1.">
+<meta name="theme-color" content="#3a3c3f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NARANI MARKET">
+<meta property="og:description" content="Արարատի մարզ, գ. Սուրենավան, Դպրոցականների փողոց 2/1">
+<meta property="og:image" content="https://narani-market.github.io/img/og.jpg">
+<meta property="og:url" content="https://narani-market.github.io/">
+<link rel="canonical" href="https://narani-market.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%233a3c3f'/%3E%3Ctext x='32' y='45' font-family='Arial' font-weight='700' font-size='38' text-anchor='middle' fill='%23e3b23c'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Noto+Sans+Armenian:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+/* Layout: a wide storefront drawn like the sign render; the door bay carries a grey roller shutter
+   that rolls up on tap, the glass doors part, and the gold plaque with the info slides out below. */
+:root{
+  --wall:#a9abad;
+  --wall-deep:#9a9c9e;
+  --facade:#3d3f42;
+  --slat-hi:#4a4d50;
+  --slat-lo:#2e3032;
+  --pillar:#2a2b2d;
+  --plaque:#242527;
+  --gold:#e0ae35;
+  --gold-hi:#f6d36b;
+  --gold-lo:#a67a17;
+  --shutter:#8f9295;
+  --shutter-hi:#b7babc;
+  --shutter-lo:#6c6f72;
+  --concrete:#d3d4d4;
+  --ink:#f1efe9;
+  --ink-soft:#c9c7c1;
+  --green:#7fd17a;
+  --red:#ef8a78;
+  --font:"Montserrat","Noto Sans Armenian",system-ui,sans-serif;
+  --ease-roll:cubic-bezier(.65,0,.3,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;
+  background:var(--wall);
+  background-image:
+    radial-gradient(ellipse at 50% -10%, #b9bbbd 0%, transparent 60%),
+    linear-gradient(180deg,var(--wall) 0%,var(--wall-deep) 100%);
+  color:var(--ink);
+  font-family:var(--font);
+  line-height:1.5;
+}
+html[lang="hy"] body{font-family:"Noto Sans Armenian","Montserrat",system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold-hi);outline-offset:3px;border-radius:4px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- language switch ---------- */
+.topbar{max-width:1180px;margin:0 auto;padding:14px 16px 0;display:flex;justify-content:flex-end}
+.lang{display:flex;gap:4px;background:rgba(42,43,45,.85);padding:4px;border-radius:999px}
+.lang button{
+  font:600 13px/1 var(--font);letter-spacing:.04em;color:var(--ink-soft);
+  background:transparent;border:0;cursor:pointer;padding:8px 12px;border-radius:999px;min-width:44px;
+}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#2a2207}
+
+/* ---------- scene: everything inside scales with its width ---------- */
+.scene{max-width:1180px;margin:22px auto 0;padding:0 16px;container-type:inline-size}
+.bldg{
+  position:relative;aspect-ratio:2.35/1;
+  border-top:1cqw solid #8f9294;
+  background:repeating-linear-gradient(180deg,var(--slat-hi) 0 3px,var(--facade) 3px 12px,var(--slat-lo) 12px 14px);
+  box-shadow:0 30px 50px -30px rgba(0,0,0,.55);
+}
+.bldg::before{ /* rivets on roof trim */
+  content:"";position:absolute;left:0;right:0;top:-.75cqw;height:.5cqw;
+  background:radial-gradient(circle,#c5c7c8 1.3px,transparent 1.9px) 0 0/3.6cqw 100% repeat-x;
+}
+.pillar{position:absolute;top:-1cqw;bottom:0;width:2.6cqw;background:var(--pillar);transform:translateX(-50%)}
+.pillar::before{content:"";position:absolute;top:-1cqw;left:-.4cqw;right:-.4cqw;height:1cqw;background:#3b3c3e;border-radius:2px}
+.p1{left:0;transform:none}.p2{left:20%}.p3{left:37%}.p4{left:63%}.p5{left:80%}.p6{left:100%;transform:translateX(-100%)}
+
+/* gold letters */
+.sign{position:absolute;left:0;right:0;top:6%;text-align:center;z-index:2}
+.sign h1{
+  margin:0;font:700 7.6cqw/1 "Montserrat",sans-serif;letter-spacing:.02em;
+  background:linear-gradient(180deg,var(--gold-hi) 0%,var(--gold) 45%,var(--gold-lo) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 .25cqw 0 #6e510e) drop-shadow(0 .8cqw 1.1cqw rgba(0,0,0,.45));
+}
+.sign .market{
+  display:flex;align-items:center;justify-content:center;gap:1.2cqw;margin-top:.9cqw;
+  font:600 2.1cqw/1 "Montserrat",sans-serif;letter-spacing:.42em;color:var(--gold);text-shadow:0 .15cqw 0 #6e510e;
+}
+.sign .market::before,.sign .market::after{content:"";height:.32cqw;width:6cqw;background:var(--gold);border-radius:2px;box-shadow:0 .15cqw 0 #6e510e}
+.sign .market span{margin-right:-.42em}
+
+/* wall lamps: light up when the store opens */
+.lamp{position:absolute;top:46%;width:1.1cqw;height:2.8cqw;border-radius:2px;background:linear-gradient(90deg,#2b2a28,#4a4540 50%,#2b2a28);transform:translateX(-50%)}
+.l1{left:10%}.l2{left:28.5%}.l3{left:71.5%}.l4{left:90%}
+.lamp::before,.lamp::after{
+  content:"";position:absolute;left:50%;transform:translateX(-50%);width:7cqw;height:9cqw;pointer-events:none;opacity:0;
+  transition:opacity .9s ease;
+}
+.lamp::before{bottom:100%;background:radial-gradient(ellipse at 50% 100%,rgba(255,214,130,.55),transparent 65%)}
+.lamp::after{top:100%;background:radial-gradient(ellipse at 50% 0%,rgba(255,214,130,.55),transparent 65%)}
+.is-open .lamp::before,.is-open .lamp::after{opacity:1;transition-delay:.9s}
+
+/* concrete base + steps */
+.base{position:absolute;left:-.8cqw;right:-.8cqw;bottom:-1.5cqw;height:1.5cqw;background:linear-gradient(180deg,#e2e3e3,var(--concrete));box-shadow:0 .5cqw 0 #b9baba}
+.steps{position:absolute;left:36%;width:28%;bottom:-1.5cqw;height:3cqw;z-index:3;
+  background:linear-gradient(180deg,#d9dada 0 45%,#bfc0c0 45% 50%,#e4e5e5 50% 100%);box-shadow:0 .5cqw 0 #b9baba}
+
+/* ---------- the door: one big button ---------- */
+.door{
+  position:absolute;left:39%;width:22%;top:40%;bottom:1.5cqw;z-index:2;
+  padding:0;border:0;background:none;cursor:pointer;font:inherit;color:inherit;
+  display:flex;flex-direction:column;
+}
+.door:focus-visible{outline-offset:6px}
+.canopy{ /* shutter housing box */
+  flex:none;height:3.4cqw;margin:0 -1.6cqw;position:relative;z-index:3;
+  background:linear-gradient(180deg,#3a3b3d,#262729);border-radius:2px;box-shadow:0 .4cqw .6cqw rgba(0,0,0,.4);
+}
+.opening{flex:1;position:relative;overflow:hidden;background:#1c1b19;border:.5cqw solid #252628;border-top:0}
+
+/* interior behind the glass */
+.interior{
+  position:absolute;inset:0;
+  background:
+    repeating-linear-gradient(180deg,transparent 0 18%,rgba(0,0,0,.35) 18% 20%),
+    radial-gradient(ellipse at 50% 20%,#ffe2a6 0%,#d9a24e 35%,#5b4126 75%,#2a2119 100%);
+  opacity:.15;transition:opacity .8s ease .2s;
+}
+.is-open .interior{opacity:1;transition-delay:.5s}
+
+/* glass leaves */
+.leaf{
+  position:absolute;top:0;bottom:0;width:50%;
+  border:.45cqw solid #2c2d2f;
+  background:
+    linear-gradient(115deg,rgba(255,255,255,.22) 0 18%,transparent 18% 34%,rgba(255,255,255,.12) 34% 44%,transparent 44%),
+    rgba(150,160,165,.18);
+  transition:transform .75s cubic-bezier(.4,0,.2,1);
+}
+.leaf.left{left:0}.leaf.right{right:0}
+.leaf::after{ /* handle */
+  content:"";position:absolute;top:32%;height:34%;width:.45cqw;border-radius:1cqw;
+  background:linear-gradient(90deg,#9ea2a5,#e8eaeb,#9ea2a5);
+}
+.leaf.left::after{right:.9cqw}.leaf.right::after{left:.9cqw}
+.is-open .leaf.left{transform:translateX(-82%);transition-delay:1.05s}
+.is-open .leaf.right{transform:translateX(82%);transition-delay:1.05s}
+
+/* open/closed plate hanging in the doorway */
+.plate{
+  position:absolute;top:10%;left:50%;transform:translateX(-50%);z-index:1;
+  font:700 max(9px,1.05cqw)/1 "Montserrat","Noto Sans Armenian",sans-serif;letter-spacing:.06em;
+  padding:.45cqw .9cqw;border-radius:3px;background:#1d1e20;white-space:nowrap;
+  border:1px solid currentColor;opacity:0;transition:opacity .4s ease;
+}
+.plate.open{color:var(--green)}.plate.closed{color:var(--red)}
+.is-open .plate{opacity:1;transition-delay:1.7s}
+
+/* grey roller shutter */
+.shutter{
+  position:absolute;inset:0;z-index:2;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.18),transparent 8%,transparent 92%,rgba(0,0,0,.18)),
+    repeating-linear-gradient(180deg,var(--shutter-hi) 0 1px,var(--shutter) 1px 8px,var(--shutter-lo) 8px 10px);
+  transform:translateY(0);
+  transition:transform 1.3s var(--ease-roll) .7s;
+  box-shadow:inset 0 .4cqw .6cqw rgba(0,0,0,.35);
+}
+.shutter::after{ /* bottom rail with handle */
+  content:"";position:absolute;left:0;right:0;bottom:0;height:max(8px,1.1cqw);
+  background:
+    linear-gradient(90deg,transparent 44%,#3d3f41 44% 56%,transparent 56%) 50% 70%/100% 40% no-repeat,
+    linear-gradient(180deg,#a7aaac,#6a6d70);
+}
+.is-open .shutter{transform:translateY(-101%);transition-delay:0s}
+.door:hover .shutter{filter:brightness(1.06)}
+
+/* invite: the shutter twitches once after load */
+@keyframes tug{0%,100%{transform:translateY(0)}35%{transform:translateY(-7%)}65%{transform:translateY(1.5%)}}
+.scene:not(.touched) .shutter{animation:tug .9s ease-in-out 1.6s 1}
+
+/* hint under the building */
+.hint{margin:3cqw 0 0;max-height:80px;overflow:hidden;text-align:center;color:#2d2e30;font-weight:600;font-size:15px;transition:opacity .3s ease,max-height .6s ease .3s,margin .6s ease .3s}
+.hint svg{width:18px;height:18px;vertical-align:-4px;margin-right:6px}
+.is-open .hint{opacity:0;max-height:0;margin-top:0}
+html:not(.js) .hint{display:none}
+html:not(.js) [data-phone]{display:none}
+
+/* ---------- info plaque slides out ---------- */
+.info{display:grid;grid-template-rows:1fr;transition:grid-template-rows .8s var(--ease-roll)}
+.js .scene:not(.is-open) .info{grid-template-rows:0fr}
+.js .scene.is-open .info{transition-delay:1.2s}
+.info-inner{overflow:hidden;min-height:0}
+.plaque{
+  position:relative;max-width:820px;margin:20px auto 4px;
+  background:linear-gradient(180deg,#2b2c2e,var(--plaque));
+  border:3px solid var(--gold);
+  box-shadow:inset 0 0 0 1px #6e510e,0 18px 30px -12px rgba(0,0,0,.6);
+  padding:30px clamp(18px,4vw,44px) 28px;
+  transition:opacity .5s ease,transform .8s var(--ease-roll);
+}
+.js .scene:not(.is-open) .plaque{opacity:0;transform:translateY(-24px)}
+.js .scene.is-open .plaque{transition-delay:1.35s}
+.screw{position:absolute;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--gold-hi),var(--gold-lo))}
+.screw.tl{top:10px;left:10px}.screw.tr{top:10px;right:10px}.screw.bl{bottom:10px;left:10px}.screw.br{bottom:10px;right:10px}
+
+.plaque-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:24px 36px;align-items:center}
+.plaque-grid > div{min-width:0}
+.phone{display:block;text-decoration:none;white-space:nowrap;font:700 clamp(24px,3.6vw,42px)/1.1 "Montserrat",sans-serif;color:var(--gold)}
+.phone:hover{color:var(--gold-hi)}
+.address{margin:10px 0 0;font-size:clamp(16px,1.8vw,19px);font-weight:500;color:var(--gold)}
+.address small{display:block;font-size:.8em;color:var(--ink-soft);font-weight:400;margin-top:4px}
+.hours{border-left:1px solid rgba(224,174,53,.4);padding-left:32px}
+.hours h2{margin:0 0 4px;font-size:15px;font-weight:600;color:var(--ink-soft)}
+.hours .time{font:700 clamp(24px,3vw,30px)/1.2 "Montserrat",sans-serif;color:var(--ink)}
+.hours .days{color:var(--ink-soft);font-size:15px}
+.status{
+  display:inline-flex;align-items:center;gap:8px;white-space:nowrap;margin-top:12px;
+  font-size:14px;font-weight:600;padding:7px 12px;border-radius:999px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+.status.open{color:var(--green)}.status.closed{color:var(--red)}
+
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 16px;border-radius:6px;
+  text-decoration:none;font-weight:600;font-size:16px;text-align:center;transition:transform .12s ease,background-color .2s ease;
+}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-gold{background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#2a2207;box-shadow:0 2px 0 var(--gold-lo)}
+.btn-gold:hover{background:linear-gradient(180deg,#fbe08a,var(--gold-hi))}
+.btn-line{border:2px solid var(--gold);color:var(--gold)}
+.btn-line:hover{background:rgba(224,174,53,.12)}
+.close-row{text-align:center;margin-top:10px}
+.close-btn{
+  font:600 14px/1 var(--font);color:#2d2e30;background:none;border:0;cursor:pointer;
+  padding:12px 14px;text-decoration:underline;text-underline-offset:3px;
+}
+html:not(.js) .close-row{display:none}
+
+/* ---------- photo ---------- */
+.photo{max-width:1180px;margin:56px auto 0;padding:0 16px}
+.photo figure{margin:0}
+.photo img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 20px 40px -24px rgba(0,0,0,.6)}
+.photo figcaption{margin-top:10px;color:#2d2e30;font-size:14px}
+footer{max-width:1180px;margin:40px auto 0;padding:0 16px 40px;color:#2d2e30;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{text-decoration:none;font-weight:600}
+
+/* ---------- phones: three bays, still wider than tall ---------- */
+@media (max-width:640px){
+  .bldg{aspect-ratio:1.3/1;border-top-width:1.8cqw}
+  .p2,.p5{display:none}
+  .p3{left:27%}.p4{left:73%}
+  .pillar{width:4.4cqw}
+  .sign{top:7%}
+  .sign h1{font-size:13.5cqw}
+  .sign .market{font-size:3.8cqw;margin-top:1.6cqw;gap:2.4cqw}
+  .sign .market::before,.sign .market::after{width:10cqw;height:.6cqw}
+  .l1{left:13%}.l4{left:87%}.l2,.l3{display:none}
+  .lamp{top:52%;width:2cqw;height:5cqw}
+  .lamp::before,.lamp::after{width:12cqw;height:14cqw}
+  .door{left:31%;width:38%;top:41%;bottom:2.5cqw}
+  .canopy{height:5.5cqw;margin:0 -2.6cqw}
+  .opening{border-width:.8cqw}
+  .leaf{border-width:.8cqw}
+  .leaf::after{width:.9cqw}
+  .leaf.left::after{right:1.6cqw}.leaf.right::after{left:1.6cqw}
+  .plate{font-size:max(9px,2.2cqw);padding:.8cqw 1.6cqw}
+  .steps{left:27%;width:46%;height:5cqw;bottom:-2.5cqw}
+  .base{bottom:-2.5cqw;height:2.5cqw}
+  .hint{margin-top:7cqw}
+  .plaque-grid{grid-template-columns:1fr;text-align:center}
+  .hours{border-left:0;padding-left:0;border-top:1px solid rgba(224,174,53,.4);padding-top:20px}
+  .actions{grid-template-columns:1fr}
+  .plaque{padding:26px 16px 22px}
+}
+@media (prefers-reduced-motion:reduce){
+  .shutter,.leaf,.interior,.plate,.plaque,.info,.lamp::before,.lamp::after{transition-duration:.01s!important;transition-delay:0s!important}
+  .shutter{animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="hy" aria-pressed="true">ՀԱՅ</button>
+    <button type="button" data-lang="ru" aria-pressed="false">РУС</button>
+    <button type="button" data-lang="en" aria-pressed="false">ENG</button>
+  </div>
+</div>
+
+<main>
+  <section class="scene" id="scene">
+    <div class="bldg">
+      <span class="pillar p1" aria-hidden="true"></span>
+      <span class="pillar p2" aria-hidden="true"></span>
+      <span class="pillar p3" aria-hidden="true"></span>
+      <span class="pillar p4" aria-hidden="true"></span>
+      <span class="pillar p5" aria-hidden="true"></span>
+      <span class="pillar p6" aria-hidden="true"></span>
+      <span class="lamp l1" aria-hidden="true"></span>
+      <span class="lamp l2" aria-hidden="true"></span>
+      <span class="lamp l3" aria-hidden="true"></span>
+      <span class="lamp l4" aria-hidden="true"></span>
+
+      <div class="sign">
+        <h1>NARANI</h1>
+        <div class="market"><span>MARKET</span></div>
+      </div>
+
+      <button class="door" id="door" type="button" aria-expanded="false" aria-controls="info">
+        <span class="canopy" aria-hidden="true"></span>
+        <span class="opening" aria-hidden="true">
+          <span class="interior"></span>
+          <span class="leaf left"></span>
+          <span class="leaf right"></span>
+          <span class="plate" id="plate"></span>
+          <span class="shutter"></span>
+        </span>
+        <span class="sr-only" id="doorLabel">Բացել խանութը</span>
+      </button>
+
+      <span class="steps" aria-hidden="true"></span>
+      <span class="base" aria-hidden="true"></span>
+    </div>
+
+    <p class="hint" id="hint">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 11.24V7.5a2.5 2.5 0 0 1 5 0v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.990 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.930 2 3.74zm9.84 4.63-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72a1.12 1.12 0 0 0-1.020 1.89l4.010 4.010c.28.27.66.44 1.060.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.160-.91-1.380z"/></svg>
+      <span data-i18n="hint">Սեղմեք վարագույրին՝ խանութը բացելու համար</span>
+    </p>
+
+    <div class="info" id="info">
+      <div class="info-inner">
+        <div class="plaque">
+          <span class="screw tl"></span><span class="screw tr"></span>
+          <span class="screw bl"></span><span class="screw br"></span>
+
+          <div class="plaque-grid">
+            <div>
+              <a class="phone" data-phone="text"></a>
+              <p class="address">
+                <span data-i18n="addr1">Արարատի մարզ, գ. Սուրենավան</span><br>
+                <span data-i18n="addr2">Դպրոցականների փողոց 2/1</span>
+                <small data-i18n="addrSub" hidden></small>
+              </p>
+            </div>
+            <div class="hours">
+              <h2 data-i18n="hoursTitle">Աշխատանքային ժամեր</h2>
+              <div class="time" id="time">10:00 – 22:00</div>
+              <div class="days" data-i18n="days">Ամեն օր, առանց հանգստյան օրերի</div>
+              <div class="status" id="status" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <a class="btn btn-gold" data-phone="link">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+              <span data-i18n="call">Զանգահարել</span>
+            </a>
+            <a class="btn btn-line" id="maplink" target="_blank" rel="noopener" href="https://yandex.ru/maps/org/narani_market/33780369182/">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+              <span data-i18n="map">Բացել Յանդեքս Քարտեզներում</span>
+            </a>
+          </div>
+        </div>
+        <div class="close-row"><button class="close-btn" id="closeBtn" type="button" data-i18n="closeBtn">Փակել խանութը</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="photo">
+    <figure>
+      <picture>
+        <source srcset="img/facade.webp" type="image/webp">
+        <img src="img/facade.jpg" width="1654" height="951" loading="lazy" alt="NARANI MARKET խանութի ճակատը" data-i18n-alt="photoAlt">
+      </picture>
+      <figcaption data-i18n="photoCap">Մեր խանութի մուտքը՝ ապակե դռներ, ոսկեգույն ցուցանակ:</figcaption>
+    </figure>
+  </section>
+</main>
+
+<footer>
+  <span>© <span id="year">2026</span> NARANI MARKET</span>
+  <a data-phone="text"></a>
+</footer>
+
+<script>
+(function(){
+  /* ===== Настройки — меняйте здесь ===== */
+  var OPEN  = "10:00";   // время открытия
+  var CLOSE = "22:00";   // время закрытия
+  var TZ    = "Asia/Yerevan";
+
+  /* ===== Телефон: в коде не хранится открытым текстом, собирается при загрузке страницы =====
+     Чтобы сменить номер, в консоли браузера выполните:
+       btoa("+374XXXXXXXXX".split("").reverse().join(""))
+     и вставьте результат в PH. */
+  var PH = "NTA2NTA1ODk0NzMr";
+  (function(){
+    var n = atob(PH).split("").reverse().join("");
+    var pretty = n.replace(/^(\+\d{3})(\d{2})(\d{3})(\d{3})$/, "$1 $2 $3 $4");
+    document.querySelectorAll("[data-phone]").forEach(function(el){
+      el.href = "tel:" + n;
+      if(el.getAttribute("data-phone") === "text"){ el.textContent = pretty; el.setAttribute("aria-label", pretty); }
+    });
+  })();
+
+  var T = {
+    hy:{
+      title:"NARANI MARKET — Սուրենավան",
+      hint:"Սեղմեք վարագույրին՝ խանութը բացելու համար",
+      openDoor:"Բացել խանութը", closeDoor:"Փակել խանութը", closeBtn:"Փակել խանութը",
+      addr1:"Արարատի մարզ, գ. Սուրենավան", addr2:"Դպրոցականների փողոց 2/1", addrSub:"",
+      hoursTitle:"Աշխատանքային ժամեր", days:"Ամեն օր, առանց հանգստյան օրերի",
+      open:"Հիմա բաց է", closed:"Հիմա փակ է", plateOpen:"ԲԱՑ Է", plateClosed:"ՓԱԿ Է",
+      call:"Զանգահարել", map:"Բացել Յանդեքս Քարտեզներում",
+      photoAlt:"NARANI MARKET խանութի ճակատը",
+      photoCap:"Մեր խանութի մուտքը՝ ապակե դռներ, ոսկեգույն ցուցանակ:"
+    },
+    ru:{
+      title:"NARANI MARKET — Суренаван",
+      hint:"Нажмите на шторку, чтобы открыть магазин",
+      openDoor:"Открыть магазин", closeDoor:"Закрыть магазин", closeBtn:"Закрыть магазин",
+      addr1:"Араратская область, с. Суренаван", addr2:"ул. Дпроцаканнери, 2/1",
+      addrSub:"Արարատի մարզ, գ. Սուրենավան, Դպրոցականների փողոց 2/1",
+      hoursTitle:"Время работы", days:"Ежедневно, без выходных",
+      open:"Сейчас открыто", closed:"Сейчас закрыто", plateOpen:"ОТКРЫТО", plateClosed:"ЗАКРЫТО",
+      call:"Позвонить", map:"Открыть в Яндекс Картах",
+      photoAlt:"Фасад магазина NARANI MARKET",
+      photoCap:"Вход в магазин: стеклянные двери и золотая вывеска."
+    },
+    en:{
+      title:"NARANI MARKET — Surenavan",
+      hint:"Tap the shutter to open the store",
+      openDoor:"Open the store", closeDoor:"Close the store", closeBtn:"Close the store",
+      addr1:"Ararat Province, Surenavan village", addr2:"2/1 Dprotsakanneri Street",
+      addrSub:"Արարատի մարզ, գ. Սուրենավան, Դպրոցականների փողոց 2/1",
+      hoursTitle:"Opening hours", days:"Every day, no days off",
+      open:"Open now", closed:"Closed now", plateOpen:"OPEN", plateClosed:"CLOSED",
+      call:"Call us", map:"Open in Yandex Maps",
+      photoAlt:"NARANI MARKET storefront",
+      photoCap:"Our entrance: glass doors under the gold sign."
+    }
+  };
+
+  var scene = document.getElementById("scene");
+  var door  = document.getElementById("door");
+  var info  = document.getElementById("info");
+  var lang = "hy";
+  try{ var saved = localStorage.getItem("narani-lang"); if(saved && T[saved]) lang = saved; }catch(e){}
+
+  function toMin(s){ var p=s.split(":"); return (+p[0])*60 + (+p[1]); }
+  function nowInYerevan(){
+    try{
+      var parts = new Intl.DateTimeFormat("en-GB",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+      var h=0,m=0; parts.forEach(function(p){ if(p.type==="hour") h=+p.value%24; if(p.type==="minute") m=+p.value; });
+      return h*60+m;
+    }catch(e){ var d=new Date(); return ((d.getUTCHours()+4)%24)*60 + d.getUTCMinutes(); }
+  }
+  function updateStatus(){
+    var n = nowInYerevan(), o = toMin(OPEN), c = toMin(CLOSE);
+    var isOpen = c > o ? (n >= o && n < c) : (n >= o || n < c);
+    var el = document.getElementById("status");
+    el.className = "status " + (isOpen ? "open" : "closed");
+    el.textContent = T[lang][isOpen ? "open" : "closed"];
+    var pl = document.getElementById("plate");
+    pl.className = "plate " + (isOpen ? "open" : "closed");
+    pl.textContent = T[lang][isOpen ? "plateOpen" : "plateClosed"];
+  }
+  function setDoorLabel(){
+    var opened = scene.classList.contains("is-open");
+    document.getElementById("doorLabel").textContent = T[lang][opened ? "closeDoor" : "openDoor"];
+  }
+
+  function apply(l){
+    lang = l; var t = T[l];
+    document.documentElement.lang = l;
+    document.title = t.title;
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var k = el.getAttribute("data-i18n"); el.textContent = t[k];
+      if(k === "addrSub") el.hidden = !t[k];
+    });
+    document.querySelectorAll("[data-i18n-alt]").forEach(function(el){ el.alt = t[el.getAttribute("data-i18n-alt")]; });
+    document.querySelectorAll(".lang button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.lang === l ? "true" : "false"); });
+    updateStatus(); setDoorLabel();
+    try{ localStorage.setItem("narani-lang", l); }catch(e){}
+  }
+
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var scrollTimer;
+  function setOpen(open){
+    scene.classList.add("touched");
+    scene.classList.toggle("is-open", open);
+    door.setAttribute("aria-expanded", open ? "true" : "false");
+    info.inert = !open;
+    setDoorLabel();
+    clearTimeout(scrollTimer);
+    if(open){
+      scrollTimer = setTimeout(function(){
+        var r = info.getBoundingClientRect();
+        if(r.bottom > window.innerHeight) info.scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"end"});
+      }, reduce ? 50 : 2100);
+    }
+  }
+
+  door.addEventListener("click", function(){ setOpen(!scene.classList.contains("is-open")); });
+  document.getElementById("closeBtn").addEventListener("click", function(){
+    setOpen(false);
+    door.focus({preventScroll:true});
+    scene.scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"start"});
+  });
+  document.querySelectorAll(".lang button").forEach(function(b){ b.addEventListener("click", function(){ apply(b.dataset.lang); }); });
+
+  info.inert = true;
+  document.getElementById("time").textContent = OPEN + " – " + CLOSE;
+  document.getElementById("year").textContent = new Date().getFullYear();
+  apply(lang);
+  setInterval(updateStatus, 60000);
+})();
+</script>
+</body>
+</html>
