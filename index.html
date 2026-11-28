@@ -21,8 +21,8 @@
 /* Layout: a wide storefront drawn like the sign render; the door bay carries a grey roller shutter
    that rolls up on tap, the glass doors part, and the gold plaque with the info slides out below. */
 :root{
-  --wall:#a9abad;
-  --wall-deep:#9a9c9e;
+  --wall:#97999b;
+  --wall-deep:#8a8c8e;
   --facade:#3d3f42;
   --slat-hi:#4a4d50;
   --slat-lo:#2e3032;
@@ -48,7 +48,7 @@ body{
   margin:0;min-height:100vh;
   background:var(--wall);
   background-image:
-    radial-gradient(ellipse at 50% -10%, #b9bbbd 0%, transparent 60%),
+    radial-gradient(ellipse at 50% -10%, #a7a9ab 0%, transparent 60%),
     linear-gradient(180deg,var(--wall) 0%,var(--wall-deep) 100%);
   color:var(--ink);
   font-family:var(--font);
@@ -190,7 +190,7 @@ a{color:inherit}
 .scene:not(.touched) .shutter{animation:tug .9s ease-in-out 1.6s 1}
 
 /* hint under the building */
-.hint{margin:3cqw 0 0;max-height:80px;overflow:hidden;text-align:center;color:#2d2e30;font-weight:600;font-size:15px;transition:opacity .3s ease,max-height .6s ease .3s,margin .6s ease .3s}
+.hint{margin:3cqw 0 0;max-height:80px;overflow:hidden;text-align:center;color:#1f2022;font-weight:600;font-size:15px;transition:opacity .3s ease,max-height .6s ease .3s,margin .6s ease .3s}
 .hint svg{width:18px;height:18px;vertical-align:-4px;margin-right:6px}
 .is-open .hint{opacity:0;max-height:0;margin-top:0}
 html:not(.js) .hint{display:none}
@@ -245,7 +245,7 @@ html:not(.js) [data-phone]{display:none}
 .btn-line:hover{background:rgba(224,174,53,.12)}
 .close-row{text-align:center;margin-top:10px}
 .close-btn{
-  font:600 14px/1 var(--font);color:#2d2e30;background:none;border:0;cursor:pointer;
+  font:600 14px/1 var(--font);color:#1f2022;background:none;border:0;cursor:pointer;
   padding:12px 14px;text-decoration:underline;text-underline-offset:3px;
 }
 html:not(.js) .close-row{display:none}
@@ -254,8 +254,8 @@ html:not(.js) .close-row{display:none}
 .photo{max-width:1180px;margin:56px auto 0;padding:0 16px}
 .photo figure{margin:0}
 .photo img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 20px 40px -24px rgba(0,0,0,.6)}
-.photo figcaption{margin-top:10px;color:#2d2e30;font-size:14px}
-footer{max-width:1180px;margin:40px auto 0;padding:0 16px 40px;color:#2d2e30;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.photo figcaption{margin-top:10px;color:#1f2022;font-size:14px}
+footer{max-width:1180px;margin:40px auto 0;padding:0 16px 40px;color:#1f2022;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 footer a{text-decoration:none;font-weight:600}
 
 /* ---------- phones: three bays, still wider than tall ---------- */
