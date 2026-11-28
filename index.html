@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NARANI MARKET — Սուրենավան</title>
 <meta name="description" content="NARANI MARKET — խանութ Սուրենավանում. Հասցե՝ Արարատի մարզ, գ. Սուրենավան, Դպրոցականների փողոց 2/1.">
-<meta name="theme-color" content="#3a3c3f">
+<meta name="theme-color" content="#1c1d20">
 <meta property="og:type" content="website">
 <meta property="og:title" content="NARANI MARKET">
 <meta property="og:description" content="Արարատի մարզ, գ. Սուրենավան, Դպրոցականների փողոց 2/1">
@@ -21,8 +21,8 @@
 /* Layout: a wide storefront drawn like the sign render; the door bay carries a grey roller shutter
    that rolls up on tap, the glass doors part, and the gold plaque with the info slides out below. */
 :root{
-  --wall:#97999b;
-  --wall-deep:#8a8c8e;
+  --wall:#202124;
+  --wall-deep:#151618;
   --facade:#3d3f42;
   --slat-hi:#4a4d50;
   --slat-lo:#2e3032;
@@ -48,7 +48,7 @@ body{
   margin:0;min-height:100vh;
   background:var(--wall);
   background-image:
-    radial-gradient(ellipse at 50% -10%, #a7a9ab 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 22%, rgba(224,174,53,.07) 0%, transparent 55%),
     linear-gradient(180deg,var(--wall) 0%,var(--wall-deep) 100%);
   color:var(--ink);
   font-family:var(--font);
@@ -61,7 +61,7 @@ a{color:inherit}
 
 /* ---------- language switch ---------- */
 .topbar{max-width:1180px;margin:0 auto;padding:14px 16px 0;display:flex;justify-content:flex-end}
-.lang{display:flex;gap:4px;background:rgba(42,43,45,.85);padding:4px;border-radius:999px}
+.lang{display:flex;gap:4px;background:rgba(42,43,45,.85);padding:4px;border-radius:999px;border:1px solid rgba(255,255,255,.12)}
 .lang button{
   font:600 13px/1 var(--font);letter-spacing:.04em;color:var(--ink-soft);
   background:transparent;border:0;cursor:pointer;padding:8px 12px;border-radius:999px;min-width:44px;
@@ -190,7 +190,7 @@ a{color:inherit}
 .scene:not(.touched) .shutter{animation:tug .9s ease-in-out 1.6s 1}
 
 /* hint under the building */
-.hint{margin:3cqw 0 0;max-height:80px;overflow:hidden;text-align:center;color:#1f2022;font-weight:600;font-size:15px;transition:opacity .3s ease,max-height .6s ease .3s,margin .6s ease .3s}
+.hint{margin:3cqw 0 0;max-height:80px;overflow:hidden;text-align:center;color:var(--ink-soft);font-weight:600;font-size:15px;transition:opacity .3s ease,max-height .6s ease .3s,margin .6s ease .3s}
 .hint svg{width:18px;height:18px;vertical-align:-4px;margin-right:6px}
 .is-open .hint{opacity:0;max-height:0;margin-top:0}
 html:not(.js) .hint{display:none}
@@ -245,7 +245,7 @@ html:not(.js) [data-phone]{display:none}
 .btn-line:hover{background:rgba(224,174,53,.12)}
 .close-row{text-align:center;margin-top:10px}
 .close-btn{
-  font:600 14px/1 var(--font);color:#1f2022;background:none;border:0;cursor:pointer;
+  font:600 14px/1 var(--font);color:var(--ink-soft);background:none;border:0;cursor:pointer;
   padding:12px 14px;text-decoration:underline;text-underline-offset:3px;
 }
 html:not(.js) .close-row{display:none}
@@ -253,9 +253,9 @@ html:not(.js) .close-row{display:none}
 /* ---------- photo ---------- */
 .photo{max-width:1180px;margin:56px auto 0;padding:0 16px}
 .photo figure{margin:0}
-.photo img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 20px 40px -24px rgba(0,0,0,.6)}
-.photo figcaption{margin-top:10px;color:#1f2022;font-size:14px}
-footer{max-width:1180px;margin:40px auto 0;padding:0 16px 40px;color:#1f2022;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.photo img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 20px 40px -24px rgba(0,0,0,.6);filter:brightness(.82)}
+.photo figcaption{margin-top:10px;color:var(--ink-soft);font-size:14px}
+footer{max-width:1180px;margin:40px auto 0;padding:0 16px 40px;color:var(--ink-soft);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 footer a{text-decoration:none;font-weight:600}
 
 /* ---------- phones: three bays, still wider than tall ---------- */
