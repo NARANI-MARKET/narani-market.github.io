@@ -394,7 +394,6 @@ footer a{text-decoration:none;font-weight:600}
 
 <footer>
   <span>© <span id="year">2026</span> NARANI MARKET</span>
-  <a data-phone="text"></a>
 </footer>
 
 <script>
@@ -404,19 +403,21 @@ footer a{text-decoration:none;font-weight:600}
   var CLOSE = "22:00";   // время закрытия
   var TZ    = "Asia/Yerevan";
 
-  /* ===== Телефон: в коде не хранится открытым текстом, собирается при загрузке страницы =====
+  /* ===== Телефон: в коде не хранится открытым текстом и появляется на странице только при открытии шторки =====
      Чтобы сменить номер, в консоли браузера выполните:
        btoa("+374XXXXXXXXX".split("").reverse().join(""))
      и вставьте результат в PH. */
   var PH = "NTA2NTA1ODk0NzMr";
-  (function(){
+  var phoneShown = false;
+  function showPhone(){
+    if(phoneShown) return; phoneShown = true;
     var n = atob(PH).split("").reverse().join("");
     var pretty = n.replace(/^(\+\d{3})(\d{2})(\d{3})(\d{3})$/, "$1 $2 $3 $4");
     document.querySelectorAll("[data-phone]").forEach(function(el){
       el.href = "tel:" + n;
       if(el.getAttribute("data-phone") === "text"){ el.textContent = pretty; el.setAttribute("aria-label", pretty); }
     });
-  })();
+  }
 
   var T = {
     hy:{
@@ -502,6 +503,7 @@ footer a{text-decoration:none;font-weight:600}
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var scrollTimer;
   function setOpen(open){
+    if(open) showPhone();
     scene.classList.add("touched");
     scene.classList.toggle("is-open", open);
     door.setAttribute("aria-expanded", open ? "true" : "false");
